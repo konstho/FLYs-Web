@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelisovellus</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #0e0e0e, #32365d);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #8d0ea2;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-family: "Bauhaus 93", serif;
+            background: -webkit-linear-gradient(#ff00ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .button {
+            display: inline-block;
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            background-color: #3498db;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background-color: #2980b9;
+        }
+
+        .button i {
+            margin-right: 10px;
+        }
+
+        .game-content,
+        .leaderboard-content {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .leaderboard-content p {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .leaderboard-content li {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /*.loading-screen {*/
+        /*    display: none;*/
+        /*    text-align: center;*/
+        /*    color: #fff;*/
+        /*    font-size: 24px;*/
+        /*}*/
+
+        .loading-screen img {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="game-status">Tervetuloa peliin!</h1>
+
+
+<div id="game-content" class="game-content">
+
+
+</div>
+
+<div id="leaderboard-content" class="leaderboard-content">
+    <p>Leaderboard:</p>
+    <ul>
+        <li>Player 1: Score 0</li>
+        <li>Player 2: Score 0</li>
+
+    </ul>
+</div>
+
+<a href="Loading_page.html" class="button"><i class="fas fa-play"></i> Aloita peli</a>
+<a href="#" class="button" onclick="naytaLeaderboard()"><i class="fas fa-trophy"></i> Näytä leaderboard</a>
+
+<script>
+	// function aloitaPeli() {
+
+	// 	setTimeout(function() {
+	// 		document.getElementById('game-status').innerText = 'Peli on käynnissä!';
+	// 		document.getElementById('game-content').style.display = 'block';
+	// 		hideButtons();
+	// 	}, 2000);
+	// }
+
+	function naytaLeaderboard() {
+		document.getElementById('leaderboard-content').style.display = 'block';
+		hideButtons();
+	}
+
+	function hideButtons() {
+		let buttons = document.getElementsByClassName('button');
+		for (let i = 0; i < buttons.length; i++) {
+			buttons[i].style.display = 'none';
+		}
+	}
+    
+</script>
+
+</body>
+
+</html>
