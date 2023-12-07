@@ -1,8 +1,17 @@
-from sql_connection import connection
+from backend.database import Database
+
+db = Database()
+
+
+def user_exists(username):
+    cursor = db.get_conn().cursor(buffered=True)
+    cursor.execute("SELECT username FROM user WHERE username= %s", (username,))
+    user = cursor.fetchone()
+    return user is not None
 
 
 def register(new_username, new_password):
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(
         "INSERT INTO user (username, password) VALUES (%s, %s) RETURNING id",
         (new_username, new_password),
@@ -13,7 +22,7 @@ def register(new_username, new_password):
 
 
 def log_in(username, password):
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(
         "SELECT id FROM user WHERE username = %s AND password = %s",
         (username, password),
@@ -23,7 +32,7 @@ def log_in(username, password):
 
 
 def authenticate(username, password):
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(
         "SELECT username, password FROM user WHERE username = %s AND password = %s",
         (username, password),

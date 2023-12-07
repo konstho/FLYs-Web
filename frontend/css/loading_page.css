@@ -1,0 +1,37 @@
+body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=65730c5d&is=6560975d&hm=c64fba072479f6b9fbe57c16b1cb04b7649bb4587574d7b640166164911c6199&') center center no-repeat;
+    background-size: 100%;
+}
+
+.loading-container {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.7); /* Lisätty taustaväri */
+    padding: 20px;
+    border-radius: 10px; /* Lisätty reunan pyöristys */
+}
+
+.loading-bar {
+    width: 0;
+    height: 20px;
+    background-color: #32365d;
+    border-radius: 5px; /* Lisätty reunan pyöristys */
+}
+
+.loading-text {
+    font-size: 18px;
+    font-weight: bold;
+    background-color: floralwhite;
+    margin-top: 10px; /* Lisätty marginaali yläosaan */
+    padding: 10px; /* Lisätty sisäinen täyttö */
+    border-radius: 5px; /* Lisätty reunan pyöristys */
+}

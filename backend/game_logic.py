@@ -1,12 +1,14 @@
 import game_state as data
+from backend.database import Database
 from continent_name import get_continent_hint
-from sql_connection import connection
+
+db = Database()
 
 
 def get_random_airport(game_state_id):
     """Gets random airport from flight_game database"""
     airport_query = f"SELECT ident FROM airport WHERE type = 'large_airport' AND ident NOT IN (SELECT airport_ident FROM selected_airports where game_state_id = '{game_state_id}') ORDER BY RAND() LIMIT 1"
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(airport_query)
     airport = cursor.fetchone()
     return airport[0] if airport else None
@@ -14,7 +16,7 @@ def get_random_airport(game_state_id):
 
 def get_airport_name(airport):
     """Fetches airports name from database using ident"""
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute("SELECT name FROM airport where ident = %s", (airport,))
     airport_name = cursor.fetchone()
     return airport_name[0] if airport_name else None
@@ -23,7 +25,7 @@ def get_airport_name(airport):
 def get_airport_country(airport_name):
     """Gets country name for a chosen airport from the database"""
     country_query = f"SELECT country.name FROM country, airport WHERE airport.iso_country = country.iso_country AND airport.name = '{airport_name}'"
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(country_query)
     country = cursor.fetchone()
     return country[0] if country else None
@@ -32,7 +34,7 @@ def get_airport_country(airport_name):
 def get_municipality_hint(airport_name):
     """Provides municipality hint"""
     hint_query = f"SELECT municipality FROM airport WHERE name = '{airport_name}'"
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(hint_query)
     hint = cursor.fetchone()
     return hint[0] if hint else None
@@ -40,7 +42,7 @@ def get_municipality_hint(airport_name):
 
 def upsert_into_leaderboard(userid, score, total_guesses):
     """Inserts score from played game into leaderboard"""
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(f"select username from user where id = '{userid}'")
     name = cursor.fetchone()
     cursor.execute(
@@ -51,7 +53,7 @@ def upsert_into_leaderboard(userid, score, total_guesses):
 
 def get_leaderboard():
     """Get leaderboard information"""
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     leaderboard_query = """
         SELECT user_id, name, score, (score / total_guesses) * 100 AS accuracy,
             RANK() OVER (ORDER BY score DESC, (score / total_guesses) DESC) AS ranking
@@ -104,7 +106,7 @@ def playgame(userid, game_state_id):
         print("=" * 50 + "\n")
 
     while score != 439:
-        print(f"Airport: {score + 1 } / 439\n")
+        print(f"Airport: {score + 1} / 439\n")
         print(f"What country is this airport located in: {airport_name}")
         print("To save your game and exit to main menu, type 'quit'.\n")
         country_name = str.casefold(get_airport_country(airport_name))

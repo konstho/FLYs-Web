@@ -1,10 +1,12 @@
-from sql_connection import connection
+from backend.database import Database
+
+db = Database()
 
 
 def get_continent_hint(airport_name):
     """Provides continent hint"""
     hint_query = f"SELECT continent FROM airport WHERE name = '{airport_name}'"
-    cursor = connection.cursor(buffered=True)
+    cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(hint_query)
     continent_hint = cursor.fetchone()
     if continent_hint[0] == "OC":
