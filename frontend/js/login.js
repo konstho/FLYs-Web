@@ -16,14 +16,16 @@ async function loginFormSubmit(event) {
   const response = await fetch('http://127.0.0.1:5000/login',
       {method: 'POST', body: data});
   const result = await response.json();
+
   if (!response.ok) {
     alert(result['error_message']);
+  } else if (response.ok) {
+    userid = result['userid'];
+    sessionStorage.setItem('userid', userid);
+    setTimeout(function() {
+      window.location.href = 'main_menu.html';
+    }, 500);
   }
-  userid = result['userid'];
-  sessionStorage.setItem('userid', userid);
-  setTimeout(function() {
-    window.location.href = 'main_menu.html';
-  }, 500);
 }
 
 async function registerFormSubmit(event) {
@@ -32,13 +34,16 @@ async function registerFormSubmit(event) {
   const response = await fetch('http://127.0.0.1:5000/register',
       {method: 'POST', body: data});
   const result = await response.json();
+
   if (!response.ok) {
     alert(result['error_message']);
+  } else if (response.ok) {
+    userid = result['userid'];
+    sessionStorage.setItem('userid', userid);
+    setTimeout(function() {
+      window.location.href = 'main_menu.html';
+    }, 500);
   }
-  userid = result['userid'];
-  sessionStorage.setItem('userid', userid);
-  window.location.href = 'main_menu.html';
-
 }
 
 loginForm.addEventListener('submit', loginFormSubmit);
