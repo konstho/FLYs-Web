@@ -16,16 +16,28 @@
 
 </div>
 
-<div class="answers-container">
-    <div class="answer-group">
-        <div class="answer" onclick="checkAnswer('A')">Answer A</div>
-        <div class="answer" onclick="checkAnswer('B')">Answer B</div>
+<div class="hints-container">
+    <h2>Hints:</h2>
+    <div id="flag">
+        <h4>Flag:</h4>
     </div>
-    <div class="answer-group">
-        <div class="answer" onclick="checkAnswer('C')">Answer C</div>
-        <div class="answer" onclick="checkAnswer('D')">Answer D</div>
+    <div id="capital">
+        <h4>Capital:</h4>
     </div>
 </div>
+
+
+<div class="answers-container">
+    <div class="answer-group">
+        <div class="answer" onclick="toggleSelect(this)">Answer A</div>
+        <div class="answer" onclick="toggleSelect(this)">Answer B</div>
+        <div class="answer" onclick="toggleSelect(this)">Answer C</div>
+        <div class="answer" onclick="toggleSelect(this)">Answer D</div>
+    </div>
+</div>
+
+<button id="confirmButton" onclick="confirmSelection()">Confirm</button>
+
 
 <script>
 
