@@ -32,12 +32,22 @@ def get_existing_game_state_id(userid):
 
 
 def update_gamestate(
-        score, total_incorrect, current_incorrect, airport_ident, userid, total_guesses,
+        userid, score=None, total_incorrect=None, current_incorrect=None, airport_ident=None, total_guesses=None
 ):
     cursor = db.get_conn().cursor(buffered=True)
-    cursor.execute(
-        f"UPDATE game_state SET score = '{score}', total_incorrect = '{total_incorrect}', current_incorrect = '{current_incorrect}', airport_ident = '{airport_ident}', total_guesses = '{total_guesses}' where user_id = '{userid}'",
-    )
+
+    updated_values = {
+        "score": score,
+        "total_incorrect": total_incorrect,
+        "total_guesses": total_guesses,
+        "current_incorrect": current_incorrect,
+        "airport_ident": airport_ident,
+    }
+    updated_values = {k: v for k, v in updated_values.items() if v is not None}
+
+    updated_values_string = ", ".join(f"{k} = '{v}'" for k, v in updated_values.items())
+    sql_statement = f"UPDATE game_state SET {updated_values_string} WHERE user_id = '{userid}'"
+    cursor.execute(sql_statement)
 
 
 def reset_userdata(userid, game_state_id):
