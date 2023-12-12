@@ -1,6 +1,6 @@
 import backend.game_state as data
-from backend.database import Database
 from backend.continent_name import get_continent_hint
+from backend.database import Database
 
 db = Database()
 
