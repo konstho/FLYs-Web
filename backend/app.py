@@ -71,5 +71,17 @@ def get_airport_info(userid):
     return jsonify({'airport': airport, "country": country}), HTTPStatus.OK
 
 
+@app.route('/get_random_countries/<airport>', methods=['GET'])
+def get_random_countries(airport):
+    right_country = game_logic.get_airport_country(airport)
+    if right_country is None:
+        return jsonify({'error_message': 'No country found'}), HTTPStatus.NOT_FOUND
+    countries = game_logic.get_random_countries(right_country)
+    if countries is None:
+        return jsonify({'error_message:' 'No countries found'}), HTTPStatus.NOT_FOUND
+    return jsonify({'country_1': countries[0][0], "country_2": countries[1][0],
+                    "country_3": countries[2][0], "right_country": right_country}), HTTPStatus.OK
+
+
 if __name__ == '__main__':
     app.run(debug=True)

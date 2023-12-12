@@ -46,12 +46,30 @@ async function showCapitalHint(countryCapital) {
   capital.appendChild(p);
 }
 
+function shuffleArray(countryChoices) {
+    for (let i = countryChoices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [countryChoices[i],  countryChoices[j]] = [ countryChoices[j],  countryChoices[i]];
+    }
+    return  countryChoices;
+}
+
 function toggleSelect(element) {
   const answerButtons = document.querySelectorAll('.answer');
   answerButtons.forEach(function(btn) {
     btn.classList.remove('selected');
   });
   element.classList.add('selected');
+}
+
+async function fetchChoices(airportData) {
+  const response = await fetch(`http://127.0.0.1:5000/get_random_countries/${airportData["airport"]}`)
+  const countryChoices = await response.json();
+  if (!response.ok) {
+    alert(countryChoices['error_message'])
+  } else if (response.ok) {
+    return countryChoices
+  }
 }
 
 function confirmSelection() {
@@ -69,7 +87,10 @@ document.addEventListener('DOMContentLoaded', async function() {
   const countryInfo = await getCountryInfo(airportData);
   const flagURL = countryInfo[0]['flags']['png'];
   const countryCapital = countryInfo[0]['capital'];
+  const countryChoices = await fetchChoices(airportData)
   await showCapitalHint(countryCapital);
   await showFlagHint(flagURL);
+  console.log(airportData)
   console.log(countryInfo);
+  console.log(countryChoices)
 });
