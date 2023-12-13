@@ -16,7 +16,7 @@ def get_random_airport(game_state_id):
 
 def get_random_countries(right_country):
     cursor = db.get_conn().cursor(buffered=True)
-    cursor.execute("SELECT name FROM country where name != %s limit 3", (right_country,))
+    cursor.execute("SELECT name FROM country where name != %s ORDER BY RAND() limit 3", (right_country,))
     countries = cursor.fetchall()
     return countries if countries else None
 
