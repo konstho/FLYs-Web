@@ -22,11 +22,12 @@ body {
 
 h1 {
     color: #ffae46;
-    position: absolute;
+
     top: 20%
 }
 
 #airport-name {
+
     font-size: 40px;
     margin-bottom: 20px;
     color: #d2691e;
@@ -69,7 +70,6 @@ h1 {
     color: #ff6d00;
     background-color: #05386b;
     z-index: 1;
-
     padding: 10px;
     border-radius: 20px;
 }
@@ -135,7 +135,7 @@ h1 {
     position: absolute;
     top: 1%;
     text-align: center;
-    background-color: #7e2f82; /* Optional: Change this to match your site's color scheme */
+    background-color: #7e2f82;
     transform: translateX(-50%);
     z-index: 1;
     left: 50%;
@@ -147,8 +147,9 @@ h1 {
 #exit-button {
     font-family: Verdana, sans-serif;
     font-size: 20px;
-    position: absolute;
-    bottom: 50px;
+    bottom: 1%;
+    left: 1%;
+    position: fixed;
     width: 150px;
     margin: 10px;
     padding: 20px;

@@ -24,23 +24,23 @@ body {
     transform: translateX(-50%);
     width: 300px;
     text-align: center;
-    background-color: rgba(255, 255, 255, 0.7); /* Lisätty taustaväri */
+    background-color: rgba(255, 255, 255, 0.7);
     padding: 20px;
-    border-radius: 10px; /* Lisätty reunan pyöristys */
+    border-radius: 10px;
 }
 
 .loading-bar {
     width: 0;
     height: 20px;
     background-color: #32365d;
-    border-radius: 5px; /* Lisätty reunan pyöristys */
+    border-radius: 5px;
 }
 
 .loading-text {
     font-size: 18px;
     font-weight: bold;
     background-color: floralwhite;
-    margin-top: 10px; /* Lisätty marginaali yläosaan */
-    padding: 10px; /* Lisätty sisäinen täyttö */
-    border-radius: 5px; /* Lisätty reunan pyöristys */
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
 }

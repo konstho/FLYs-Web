@@ -2,6 +2,7 @@ from backend.database import Database
 
 db = Database()
 
+
 def create_initial_gamestate(userid):
     cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(

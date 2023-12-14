@@ -61,8 +61,12 @@ def get_save_data(userid):
 
 @app.route("/reset_user_data/by_userid/<userid>", methods=["PATCH"])
 def reset_user_data(userid):
-    save_state_id = game_state.get_existing_game_state_id(userid)
-    game_state.reset_userdata(userid, save_state_id)
+    try:
+        save_state_id = game_state.get_existing_game_state_id(userid)
+        game_state.reset_userdata(userid, save_state_id)
+        return jsonify({})
+    except Exception as e:
+        return jsonify({"error_message": str(e)}), HTTPStatus.BAD_REQUEST
 
 
 @app.route('/get_airport_info/<userid>', methods=['GET'])
