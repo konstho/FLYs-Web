@@ -29,9 +29,9 @@ def get_airport_name(airport):
     return airport_name[0] if airport_name else None
 
 
-def get_airport_country(airport_name):
+def get_airport_country(icao):
     """Gets country name for a chosen airport from the database"""
-    country_query = f"SELECT country.name FROM country, airport WHERE airport.iso_country = country.iso_country AND airport.name = '{airport_name}'"
+    country_query = f"SELECT country.name FROM country, airport WHERE airport.iso_country = country.iso_country AND airport.ident = '{icao}'"
     cursor = db.get_conn().cursor(buffered=True)
     cursor.execute(country_query)
     country = cursor.fetchone()
@@ -116,7 +116,7 @@ def play_game_in_terminal(userid, game_state_id):
         print(f"Airport: {score + 1} / 439\n")
         print(f"What country is this airport located in: {airport_name}")
         print("To save your game and exit to main menu, type 'quit'.\n")
-        country_name = str.casefold(get_airport_country(airport_name))
+        country_name = str.casefold(get_airport_country(airport_ident))
         # prints country name in terminal for debugging purposes (USE IN DEBUGGING ONLY!)
         print(country_name)
         user_input = input("Input your guess: ").casefold()

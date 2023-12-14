@@ -1,5 +1,5 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: Verdana, sans-serif;
     text-align: center;
     background: linear-gradient(to bottom, #0e0e0e, #32365d);
     display: flex;
@@ -23,13 +23,13 @@ h1 {
 }
 
 
-.hints-container {
+#hints-container {
     display: -moz-inline-block;
     color: #3498db;
     margin-bottom: 20px;
 }
 
-.hints-container h2 {
+#hints-container #hints-title {
     margin-bottom: 0
 }
 
@@ -53,15 +53,9 @@ h1 {
 }
 
 #capital h4 {
-    margin: 0;
+    margin-top: 10px;
+    color: #27ae60;
 }
-
-#capital p {
-    padding-left: 10px;
-    margin: 0;
-
-}
-
 
 .answers-container {
     display: flex;
@@ -74,7 +68,6 @@ h1 {
     display: inline-flex;
     gap: 20px;
 }
-
 
 .answer {
     margin: 10px;
@@ -107,4 +100,16 @@ h1 {
     border: none;
     border-radius: 10px;
     cursor: pointer;
+}
+
+#score-h1{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    background-color: #7e2f82; /* Optional: Change this to match your site's color scheme */
+    padding: 10px;
+    z-index: 1;
+
 }

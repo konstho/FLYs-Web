@@ -1,6 +1,6 @@
 body {
-    font-family: 'Arial', sans-serif;
-    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=65730c5d&is=6560975d&hm=c64fba072479f6b9fbe57c16b1cb04b7649bb4587574d7b640166164911c6199&') center center no-repeat;
+    font-family: Verdana, sans-serif;
+    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=6585815d&is=65730c5d&hm=8b7a82ac210c793429a5baaeafff0b289549473d86d1ff6ddc90763f97bef23b&') center center no-repeat;
     background-size: cover;
     margin: 0;
     padding: 0;
@@ -14,7 +14,7 @@ body {
 h1 {
     font-size: 72px;
     font-family: "Bauhaus 93", serif;
-    background: -webkit-linear-gradient(#ff0000, #ff0000);
+    background: #ff9200;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -22,7 +22,7 @@ h1 {
 
 h2 {
     font-family: "Bauhaus 93", serif;
-    background: -webkit-linear-gradient(#ff0000, #ff0000);
+    background: #ff8f00;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -30,7 +30,7 @@ h2 {
 
 h3 {
     font-family: "Bauhaus 93", serif;
-    background: -webkit-linear-gradient(#ff0000, #ff0000);
+    background: #ffa600;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;

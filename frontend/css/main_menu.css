@@ -1,6 +1,7 @@
 body {
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(to bottom, #0e0e0e, #32365d);
+    font-family: Verdana, sans-serif;
+    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1184464492462092319/fotor-ai-20231213135559.jpg?ex=658c1185&is=65799c85&hm=6830034f3d7202f8de80e124c9be51a5591fc0984920c41ef82fb290ea9787f2&') center center no-repeat;
+    background-size: cover;
     margin: 0;
     padding: 0;
     display: flex;
@@ -8,13 +9,12 @@ body {
     align-items: center;
     justify-content: center;
     height: 100vh;
-    color: #8d0ea2;
 }
 
 h1 {
     font-size: 72px;
     font-family: "Bauhaus 93", serif;
-    background: -webkit-linear-gradient(#ff00ff, #ffffff);
+    background: -webkit-linear-gradient(#0040FF, #0040FF);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -40,32 +40,7 @@ h1 {
     background-color: #2980b9;
 }
 
-.button i {
-    margin-right: 10px;
-}
 
-.game-content,
-.leaderboard-content {
-    display: none;
-    text-align: center;
-    margin-top: 20px;
-}
-
-.leaderboard-content p {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.leaderboard-content ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.leaderboard-content li {
-    font-size: 18px;
-    margin-bottom: 8px;
-}
 
 .loading-screen img {
     margin-bottom: 10px;

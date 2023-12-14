@@ -1,11 +1,12 @@
 body {
+    font-family: Verdana, sans-serif;
     margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 100vh;
-    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=65730c5d&is=6560975d&hm=c64fba072479f6b9fbe57c16b1cb04b7649bb4587574d7b640166164911c6199&') center center no-repeat;
-    background-size: 100%;
+    background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1184478310126862387/fotor-ai-20231213145347.png?ex=658c1e63&is=6579a963&hm=5a23de59e0c1cd37787ef664fcf45ae99b2944a0c32c2dcd18e4be3e78252d23&') center center no-repeat;
+    background-size: cover;
 }
 
 .loading-container {
