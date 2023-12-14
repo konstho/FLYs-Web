@@ -1,5 +1,5 @@
 body {
-    font-family: Verdana, sans-serif;
+    font-family: "Bauhaus 93", serif;
     background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=6585815d&is=65730c5d&hm=8b7a82ac210c793429a5baaeafff0b289549473d86d1ff6ddc90763f97bef23b&') center center no-repeat;
     background-size: cover;
     margin: 0;
@@ -9,6 +9,14 @@ body {
     align-items: center;
     justify-content: center;
     height: 100vh;
+}
+
+#logo {
+    position: absolute;
+    top: 1%;
+    left: 0.5%;
+    width: 4%;
+    height: auto;
 }
 
 h1 {
@@ -55,7 +63,8 @@ button {
 }
 
 button:hover {
-    background-color: #ff0000;
+    cursor: pointer;
+    background-color: #e07f00;
 }
 
 form {
@@ -95,5 +104,5 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-    background-color: #ff0000;
+    background-color: #e07f00;
 }

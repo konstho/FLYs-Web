@@ -59,6 +59,12 @@ def get_save_data(userid):
                     "userid": userid})
 
 
+@app.route("/reset_user_data/by_userid/<userid>", methods=["PATCH"])
+def reset_user_data(userid):
+    save_state_id = game_state.get_existing_game_state_id(userid)
+    game_state.reset_userdata(userid, save_state_id)
+
+
 @app.route('/get_airport_info/<userid>', methods=['GET'])
 def get_airport_info(userid):
     save_state_id = game_state.get_existing_game_state_id(userid)

@@ -1,6 +1,7 @@
 import mysql.connector
 
 
+# Remember to use your own credentials in the database variables
 class Database:
     def __init__(self):
         self.conn = mysql.connector.connect(

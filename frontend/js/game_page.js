@@ -1,13 +1,11 @@
+const userid = sessionStorage.getItem('userid');
 
-
-const storagedSaveData = JSON.parse(sessionStorage.getItem('saveData'));
-const userid = storagedSaveData['userid'];
-console.log(userid);
-let userScore = storagedSaveData['score'];
-let currentIncorrect = storagedSaveData['current_incorrect'];
-let totalIncorrect = storagedSaveData['total_incorrect'];
-let totalGuesses = storagedSaveData['total_guesses'];
-let airportIdent = storagedSaveData['airport_ident'];
+let saveData
+let userScore;
+let currentIncorrect;
+let totalIncorrect;
+let totalGuesses;
+let airportIdent;
 let airportData;
 let correctCountry;
 let countryInfo;
@@ -15,6 +13,18 @@ let flagURL;
 let countryCapital;
 let countryChoices;
 let confirmSelectionInstance = null;
+
+async function getSaveData() {
+  const userid = sessionStorage.getItem('userid');
+  if (!userid) {
+    window.location.href = 'login.html';
+  } else {
+    const response = await fetch(
+        `http://127.0.0.1:5000/save_state/by_userid/${userid}`,
+        {method: 'GET'});
+    return await response.json();
+  }
+}
 
 async function getAirportInfo(userid) {
   const response = await fetch(
@@ -29,22 +39,26 @@ async function getAirportInfo(userid) {
 
 function handleConfirmSelection() {
   if (confirmSelectionInstance !== null) {
-    document.getElementById('confirmButton').
+    document.getElementById('confirm-button').
         removeEventListener('click', confirmSelectionInstance);
   }
   confirmSelectionInstance = confirmSelection;
-  document.getElementById('confirmButton').
+  document.getElementById('confirm-button').
       addEventListener('click', confirmSelectionInstance);
 
-  document.getElementById('confirmButton').
+  document.getElementById('confirm-button').
       removeEventListener('click', handleConfirmSelection);
 }
 
 async function showOnGamePage(countryChoices, airportData, userScore) {
   try {
-    document.getElementById('score-h1').innerText = 'Score: ' + userScore;
+    const accuracy = ((userScore/totalGuesses)*100)
+    const formattedAccuracy = accuracy.toFixed(2)
+    document.getElementById(
+        'score-h1').innerText = `Score: ${userScore} Accuracy: ${formattedAccuracy}%`;
+
     const airportInfo = document.getElementById('airport-name');
-    airportInfo.innerHTML = `Airport: ${airportData['airport']}`;
+    airportInfo.innerHTML = `${airportData['airport']}`;
     document.getElementById('1').innerText = `${countryChoices[0]}`;
     document.getElementById('2').innerText = `${countryChoices[1]}`;
     document.getElementById('3').innerText = `${countryChoices[2]}`;
@@ -171,9 +185,14 @@ async function confirmSelection() {
     totalGuesses++;
 
     if (selectedAnswer.textContent === correctCountry) {
+      userScore++;
+
+      if (userScore === 100) {
+       await exitToMainMenu()
+        alert("Congratulations, You reached a score of 100 therefore you won a million dollars")
+      }
 
       currentIncorrect = 0;
-      userScore++;
       await clearHints();
 
       // alert('Correct!');
@@ -181,13 +200,15 @@ async function confirmSelection() {
       airportIdent = null;
 
       const nextAirportData = await getNextAirport(userid);
+
       const nextCountryInfo = await getCountryInfo(nextAirportData);
       const nextCountryChoices = await getNextRandomCountries(nextAirportData);
       const newCorrectCountry = nextCountryChoices['correct_country'];
 
-      await showOnGamePage(nextCountryChoices, nextAirportData, userScore);
+      await showOnGamePage(nextCountryChoices, nextAirportData, userScore,
+          totalGuesses);
 
-      document.getElementById('confirmButton').
+      document.getElementById('confirm-button').
           addEventListener('click', handleConfirmSelection);
 
       airportData = nextAirportData;
@@ -216,21 +237,35 @@ async function confirmSelection() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', async function() {
+async function exitToMainMenu() {
+  window.location.href = '../html/main_menu.html';
+}
 
+document.addEventListener('DOMContentLoaded', async function() {
+  saveData = await getSaveData(userid)
+  userScore = saveData["score"]
+  currentIncorrect = saveData["current_incorrect"]
+  totalIncorrect = saveData["total_incorrect"]
+  totalGuesses = saveData["total_guesses"]
+  airportIdent = saveData["airport_ident"]
   airportData = await getAirportInfo(userid);
+  await updateSaveState(userid, airportData["icao"])
   countryInfo = await getCountryInfo(airportData);
   flagURL = countryInfo[0]['flags']['png'];
   countryCapital = countryInfo[0]['capital'];
   countryChoices = await getRandomCountries(airportData);
   correctCountry = countryChoices['correct_country'];
-  // console.log('flagUrl', flagURL);
-  // console.log('countryCapital', countryCapital);
-  // console.log('correctCountry', correctCountry);
-
   await showOnGamePage(countryChoices, airportData, userScore);
+   if (currentIncorrect > 0) {
+     await showCapitalHint(countryCapital);
+     if (currentIncorrect > 1) {
+       await showFlagHint(flagURL);
+     }
+   }
 })
 ;
 
-document.getElementById('confirmButton').
+document.getElementById('confirm-button').
     addEventListener('click', confirmSelection);
+
+document.getElementById('exit-button').addEventListener('click', exitToMainMenu);

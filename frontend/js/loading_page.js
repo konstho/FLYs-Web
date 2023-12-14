@@ -13,9 +13,6 @@ async function getSaveData() {
 }
 
 document.addEventListener('DOMContentLoaded', async function() {
-  const saveDataString = JSON.stringify(await getSaveData());
-  console.log(saveDataString);
-  sessionStorage.setItem('saveData', saveDataString);
 
   let loadingBar = document.getElementById('loading-bar');
   let loadingText = document.getElementById('loading-text');
