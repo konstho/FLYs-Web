@@ -9,14 +9,6 @@ body {
     background-size: cover;
 }
 
-#logo {
-    position: absolute;
-    top: 1%;
-    left: 0.5%;
-    width: 4%;
-    height: auto;
-}
-
 .loading-container {
     position: fixed;
     bottom: 5%;

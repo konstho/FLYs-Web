@@ -12,17 +12,8 @@ body {
     padding: 0;
 }
 
-#logo {
-    position: absolute;
-    top: 1%;
-    left: 0.5%;
-    width: 4%;
-    height: auto;
-}
-
 h1 {
     color: #ffae46;
-
     top: 20%
 }
 
@@ -102,7 +93,7 @@ h1 {
 }
 
 .answer:hover {
-    background: #ffa500;
+    background: #ff9200;
     transform: scale(1.2);
 }
 

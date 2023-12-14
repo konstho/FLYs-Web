@@ -1,5 +1,5 @@
 body {
-    font-family: "Bauhaus 93", serif;
+    font-family: Verdana, serif;
     background: url('https://cdn.discordapp.com/attachments/1155763891545047091/1177587009359990794/fotor-ai-20231124141622.jpg?ex=6585815d&is=65730c5d&hm=8b7a82ac210c793429a5baaeafff0b289549473d86d1ff6ddc90763f97bef23b&') center center no-repeat;
     background-size: cover;
     margin: 0;
@@ -11,34 +11,28 @@ body {
     height: 100vh;
 }
 
-#logo {
-    position: absolute;
-    top: 1%;
-    left: 0.5%;
-    width: 4%;
-    height: auto;
-}
-
 h1 {
     font-size: 72px;
-    font-family: "Bauhaus 93", serif;
+    font-family: Verdana, serif;
+    background: #ff9200;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    -webkit-text-stroke-width: 3px;
+    -webkit-text-stroke-color: #0e0e0e;
+}
+
+h2 {
+    font-family: Verdana, serif;
     background: #ff9200;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
 }
 
-h2 {
-    font-family: "Bauhaus 93", serif;
-    background: #ff8f00;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-align: center;
-}
-
 h3 {
-    font-family: "Bauhaus 93", serif;
-    background: #ffa600;
+    font-family: Verdana, serif;
+    background: #ff9200;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
@@ -49,7 +43,7 @@ div {
 }
 
 button {
-    background-color: #32395d;
+    background-color: #3498db;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -64,7 +58,7 @@ button {
 
 button:hover {
     cursor: pointer;
-    background-color: #e07f00;
+    background-color: #ff9200;
 }
 
 form {
@@ -90,7 +84,7 @@ input {
 }
 
 input[type="submit"] {
-    background-color: #32395d;
+    background-color: #3498db;
     color: white;
     border: none;
     padding: 15px 20px;
@@ -104,5 +98,5 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-    background-color: #e07f00;
+    background-color: #ff9200;
 }

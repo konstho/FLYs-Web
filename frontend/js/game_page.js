@@ -56,7 +56,8 @@ async function showOnGamePage(countryChoices, airportData, userScore) {
     const formattedAccuracy = accuracy.toFixed(2);
     document.getElementById(
         'score-h1').innerText = `Score: ${userScore} Accuracy: ${formattedAccuracy}%`;
-    document.getElementById("airport-name").innerText = `${airportData["airport"]}`;
+    document.getElementById(
+        'airport-name').innerText = `${airportData['airport']}`;
     document.getElementById('1').innerText = `${countryChoices[0]}`;
     document.getElementById('2').innerText = `${countryChoices[1]}`;
     document.getElementById('3').innerText = `${countryChoices[2]}`;
@@ -71,7 +72,7 @@ async function showOnGamePage(countryChoices, airportData, userScore) {
 
 async function getCountryInfo(airportData) {
   const response = await fetch(
-      `https://restcountries.com/v3.1/name/${airportData["country"]}?fullText=true&fields=capital,flags`);
+      `https://restcountries.com/v3.1/name/${airportData['country']}?fullText=true&fields=capital,flags`);
   const airportHints = await response.json();
   if (!response.ok) {
     alert(airportHints['error_message']);
@@ -188,7 +189,7 @@ async function confirmSelection() {
       if (userScore === 100) {
         await exitToMainMenu();
         alert(
-            'Congratulations, You reached a score of 100 therefore you won a million dollars');
+            'Congratulations, You reached a score of 100! You won 1 Billion dollars!');
       }
 
       currentIncorrect = 0;
@@ -250,14 +251,8 @@ document.addEventListener('DOMContentLoaded', async function() {
   airportData = await getAirportInfo(userid);
   await updateSaveState(userid, airportData['icao']);
   countryInfo = await getCountryInfo(airportData);
-  if (airportData['country'] === 'China') {
-    flagURL = countryInfo[1]['flags']['png'];
-    countryCapital = countryInfo[1]['capital'];
-  } else {
-    flagURL = countryInfo[0]['flags']['png'];
-    countryCapital = countryInfo[0]['capital'];
-  }
-
+  flagURL = countryInfo[0]['flags']['png'];
+  countryCapital = countryInfo[0]['capital'];
   countryChoices = await getRandomCountries(airportData);
   correctCountry = countryChoices['correct_country'];
   await showOnGamePage(countryChoices, airportData, userScore);
